@@ -15,10 +15,12 @@ exclude-dev = true
 # Only a direct dependency going unmaintained is ours to act on.
 unmaintained = "workspace"
 ignore = [
-    # Marvin: RSA decryption timing. OpenCRT never decrypts with RSA; russh
-    # signs with the user's key and IronRDP only uses public keys. No fixed
-    # rsa release exists yet.
-    { id = "RUSTSEC-2023-0071", reason = "no RSA decryption; no fixed release" },
+    # Marvin: RSA decryption timing in rsa < 0.10.0. OpenCRT and its fuzz
+    # workspace are on rsa 0.10.0; the RDP helper is still pinned to
+    # rsa = "=0.10.0-rc.18" by picky 7.0.0-rc.25, sspi 0.21.3, and winscard
+    # 0.3.3 (via ironrdp 0.17.0 / ironrdp-connector 0.10.0). IronRDP only uses
+    # public keys (no RSA decryption).
+    { id = "RUSTSEC-2023-0071", reason = "RDP helper pinned to rsa 0.10.0-rc.18 via ironrdp/picky/sspi/winscard; no RSA decryption" },
     # chrono is unmaintained, with no maintained release. Slint and russh-sftp
     # need it too, so it stays in the build whatever OpenCRT itself uses.
     { id = "RUSTSEC-2026-0543", reason = "Slint and russh-sftp depend on chrono; no maintained release" },
